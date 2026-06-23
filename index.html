@@ -3,99 +3,258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Quiz</title>
+    <title>HTML-Only Quiz Board</title>
     <style>
         body {
             font-family: system-ui, sans-serif;
-            background: #1a1a1e;
-            color: #fff;
-            max-width: 500px;
-            margin: 50px auto;
+            background: #121214;
+            color: #e1e1e6;
+            max-width: 650px;
+            margin: 40px auto;
             padding: 20px;
-            text-align: center;
-        }
-        .quiz-container {
-            background: #2a2a30;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .options {
-            text-align: left;
-            margin: 20px 0;
-        }
-        /* Style the labels to look like big, clickable buttons */
-        label {
-            display: block;
-            background: #3a3a42;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.2s;
-        }
-        label:hover {
-            background: #4a4a54;
         }
         
-        /* Hide the actual ugly radio circles */
+        h1 {
+            text-align: center;
+            color: #a78bfa;
+            margin-bottom: 30px;
+        }
+
+        /* Question Board Panels */
+        details {
+            background: #202024;
+            border: 1px solid #323238;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        /* Customizing the question header */
+        summary {
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #28282e;
+            user-select: none;
+            outline: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary:hover {
+            background: #323238;
+        }
+
+        /* Content inside the panel */
+        .q-body {
+            padding: 20px;
+            border-top: 1px solid #323238;
+            background: #1a1a1e;
+        }
+
+        /* Option Layout */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        label {
+            background: #2a2a30;
+            padding: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: center;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        label:hover {
+            background: #3a3a42;
+        }
+
         input[type="radio"] {
             display: none;
         }
 
-        /* Highlight the option the user selects */
+        /* Visual response when an option is selected */
         input[type="radio"]:checked + label {
-            border-color: #a78bfa;
             background: #4c1d95;
+            border-color: #a78bfa;
         }
 
-        /* The Magic: Hide the result messages by default */
-        .result {
+        /* Result Banners */
+        .status {
             display: none;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
             font-weight: bold;
         }
 
-        /* If the WRONG answers are checked, show the wrong message */
-        #wrong1:checked ~ #wrong-msg,
-        #wrong2:checked ~ #wrong-msg {
+        /* Logic for Question 1 */
+        #q1-w1:checked ~ #q1-status, #q1-w2:checked ~ #q1-status, #q1-w3:checked ~ #q1-status {
             display: block;
-            background: #7f1d1d;
+            background: #551a1a;
             color: #f87171;
         }
+        #q1-w1:checked ~ #q1-status::before { content: "❌ Incorrect! Shadows don't speak."; }
+        #q1-w2:checked ~ #q1-status::before { content: "❌ Incorrect! Try again."; }
+        #q1-w3:checked ~ #q1-status::before { content: "❌ Incorrect! Wind makes it, but it doesn't hear."; }
 
-        /* If the CORRECT answer is checked, show the success message */
-        #correct:checked ~ #correct-msg {
+        #q1-c:checked ~ #q1-status {
             display: block;
-            background: #064e3b;
+            background: #14532d;
             color: #4ade80;
+        }
+        #q1-c:checked ~ #q1-status::before { content: "🎉 Correct! An echo bounces back."; }
+
+        /* Logic for Question 2 */
+        #q2-w1:checked ~ #q2-status, #q2-w2:checked ~ #q2-status, #q2-w3:checked ~ #q2-status {
+            display: block;
+            background: #551a1a;
+            color: #f87171;
+        }
+        #q2-w1:checked ~ #q2-status::before { content: "❌ Incorrect! A sponge loves water but holds it."; }
+        #q2-w2:checked ~ #q2-status::before { content: "❌ Incorrect! Paper gets destroyed by water."; }
+        #q2-w3:checked ~ #q2-status::before { content: "❌ Incorrect! Ice is already water."; }
+
+        #q2-c:checked ~ #q2-status {
+            display: block;
+            background: #14532d;
+            color: #4ade80;
+        }
+        #q2-c:checked ~ #q2-status::before { content: "🎉 Correct! Sponges are full of holes but hold water."; }
+
+        /* Logic for Question 3 */
+        #q3-w1:checked ~ #q3-status, #q3-w2:checked ~ #q3-status, #q3-w3:checked ~ #q3-status {
+            display: block;
+            background: #551a1a;
+            color: #f87171;
+        }
+        #q3-w1:checked ~ #q3-status::before { content: "❌ Incorrect! Keyboard has keys but opens no doors."; }
+        #q3-w2:checked ~ #q3-status::before { content: "❌ Incorrect! A piano has space, but you can't walk into it."; }
+        #q3-w3:checked ~ #q3-status::before { content: "❌ Incorrect! Try again."; }
+
+        #q3-c:checked ~ #q3-status {
+            display: block;
+            background: #14532d;
+            color: #4ade80;
+        }
+        #q3-c:checked ~ #q3-status::before { content: "🎉 Correct! A computer keyboard has keys, space, and an enter button!"; }
+
+        /* Bottom Dashboard Score Tracker */
+        .score-board {
+            background: #202024;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #a78bfa;
+            text-align: center;
+        }
+
+        /* Advanced HTML Counter Logic */
+        body {
+            counter-reset: score;
+        }
+        /* Every time a correct radio button is checked, increment the score counter */
+        #q1-c:checked, #q2-c:checked, #q3-c:checked {
+            counter-increment: score;
+        }
+        /* Print the final tally into the CSS pseudo-element */
+        .score-display::after {
+            content: counter(score) " / 3";
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4ade80;
+            display: block;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
-    <div class="quiz-container">
-        <h2>Riddle Time!</h2>
-        <p>I speak without a mouth and hear without ears. What am I?</p>
+    <h1>🧠 Riddles Quiz Board</h1>
 
-        <div class="options">
-            
-            <input type="radio" id="wrong1" name="riddle">
-            <label for="wrong1">A) A shadow</label>
+    <!-- QUESTION 1 -->
+    <details open>
+        <summary>Question 1: The Sound Tracker</summary>
+        <div class="q-body">
+            <p>I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?</p>
+            <div class="options">
+                <input type="radio" id="q1-w1" name="group1">
+                <label for="q1-w1">A Shadow</label>
 
-            <input type="radio" id="correct" name="riddle">
-            <label for="correct">B) An echo</label>
+                <input type="radio" id="q1-c" name="group1">
+                <label for="q1-c">An Echo</label>
 
-            <input type="radio" id="wrong2" name="riddle">
-            <label for="wrong2">C) A whistle</label>
+                <input type="radio" id="q1-w2" name="group1">
+                <label for="q1-w2">A Cloud</label>
 
-            <div id="wrong-msg" class="result">❌ Incorrect! Try reading the riddle again.</div>
-            <div id="correct-msg" class="result">🎉 Correct! You solved the riddle!</div>
-            
+                <input type="radio" id="q1-w3" name="group1">
+                <label for="q1-w3">A Whistle</label>
+
+                <div id="q1-status" class="status"></div>
+            </div>
         </div>
+    </details>
+
+    <!-- QUESTION 2 -->
+    <details>
+        <summary>Question 2: The Liquid Holder</summary>
+        <div class="q-body">
+            <p>What is full of holes but still holds water?</p>
+            <div class="options">
+                <input type="radio" id="q1-w4" name="group2">
+                <label for="q1-w4">A Net</label>
+
+                <input type="radio" id="q1-w5" name="group2">
+                <label for="q1-w5">A Sieve</label>
+
+                <input type="radio" id="q2-c" name="group2">
+                <label for="q2-c">A Sponge</label>
+
+                <input type="radio" id="q1-w6" name="group2">
+                <label for="q1-w6">An Ice Cube</label>
+
+                <div id="q2-status" class="status"></div>
+            </div>
+        </div>
+    </details>
+
+    <!-- QUESTION 3 -->
+    <details>
+        <summary>Question 3: The Digital Space</summary>
+        <div class="q-body">
+            <p>I have keys but open no locks. I have space but no room. You can enter, but you can't go outside. What am I?</p>
+            <div class="options">
+                <input type="radio" id="q3-c" name="group3">
+                <label for="q3-c">A Keyboard</label>
+
+                <input type="radio" id="q3-w1" name="group3">
+                <label for="q3-w1">A Piano</label>
+
+                <input type="radio" id="q3-w2" name="group3">
+                <label for="q3-w2">A Book</label>
+
+                <input type="radio" id="q3-w3" name="group3">
+                <label for="q3-w3">A Jail Cell</label>
+
+                <div id="q3-status" class="status"></div>
+            </div>
+        </div>
+    </details>
+
+    <!-- SCOREBOARD CONTAINER -->
+    <div class="score-board">
+        <h3>📊 Your Current Score</h3>
+        <p>Finish answering the questions above to maximize your tally!</p>
+        <div class="score-display"></div>
     </div>
 
 </body>
