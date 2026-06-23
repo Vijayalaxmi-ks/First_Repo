@@ -3,110 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pure HTML Interactive Puzzle</title>
+    <title>Interactive Quiz</title>
     <style>
-        /* Basic styling using standard CSS just to make it "not boring" visually, 
-           but all functionality is driven strictly by HTML markup. */
         body {
             font-family: system-ui, sans-serif;
-            background: #121214;
-            color: #e1e1e6;
-            max-width: 600px;
-            margin: 40px auto;
+            background: #1a1a1e;
+            color: #fff;
+            max-width: 500px;
+            margin: 50px auto;
             padding: 20px;
             text-align: center;
         }
-        .card {
-            background: #202024;
-            padding: 20px;
+        .quiz-container {
+            background: #2a2a30;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .options {
+            text-align: left;
+            margin: 20px 0;
+        }
+        /* Style the labels to look like big, clickable buttons */
+        label {
+            display: block;
+            background: #3a3a42;
+            padding: 15px;
+            margin: 10px 0;
             border-radius: 8px;
-            border: 1px solid #323238;
-            margin-bottom: 20px;
-        }
-        summary {
             cursor: pointer;
-            padding: 10px;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        label:hover {
+            background: #4a4a54;
+        }
+        
+        /* Hide the actual ugly radio circles */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Highlight the option the user selects */
+        input[type="radio"]:checked + label {
+            border-color: #a78bfa;
             background: #4c1d95;
-            color: white;
-            border-radius: 4px;
-            list-style: none;
-            font-weight: bold;
         }
-        summary:hover { background: #5b21b6; }
-        
-        /* The Magic: CSS is only styling based on HTML's native :valid state */
-        input:invalid {
-            border: 2px solid #f87171;
-            background: #2d1f1f;
-            color: #f87171;
-        }
-        input:valid {
-            border: 2px solid #4ade80;
-            background: #1f2d24;
-            color: #4ade80;
-        }
-        
-        /* Secret message reveals only when the input is valid */
-        .secret-message {
+
+        /* The Magic: Hide the result messages by default */
+        .result {
             display: none;
             margin-top: 20px;
             padding: 15px;
-            background: #064e3b;
-            border-radius: 4px;
-        }
-        input:valid ~ .secret-message {
-            display: block;
-        }
-        
-        dialog {
-            background: #202024;
-            color: white;
-            border: 2px solid #4c1d95;
             border-radius: 8px;
-            padding: 20px;
+            font-weight: bold;
         }
-        dialog::backdrop {
-            background: rgba(0,0,0,0.8);
+
+        /* If the WRONG answers are checked, show the wrong message */
+        #wrong1:checked ~ #wrong-msg,
+        #wrong2:checked ~ #wrong-msg {
+            display: block;
+            background: #7f1d1d;
+            color: #f87171;
+        }
+
+        /* If the CORRECT answer is checked, show the success message */
+        #correct:checked ~ #correct-msg {
+            display: block;
+            background: #064e3b;
+            color: #4ade80;
         }
     </style>
 </head>
 <body>
 
-    <h1>The HTML-Only Riddle</h1>
-    <p>Can you unlock the secret without a single line of JavaScript?</p>
+    <div class="quiz-container">
+        <h2>Riddle Time!</h2>
+        <p>I speak without a mouth and hear without ears. What am I?</p>
 
-    <div class="card">
-        <h3>Step 1: Find the Clue</h3>
-        <details>
-            <summary>Click to inspect the item</summary>
-            <p style="margin-top: 15px; color: #a78bfa;">
-                "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?"
-            </p>
-        </details>
-    </div>
-
-    <div class="card">
-        <h3>Step 2: Enter the Password</h3>
-        <p><small>(Hint: Answer in lowercase)</small></p>
-        
-        <input type="text" placeholder="Type your answer here..." required pattern="^echo$" style="padding: 10px; width: 80%; border-radius: 4px; font-size: 16px;">
-        
-        <div class="secret-message">
-            <p><strong>🎉 Correct!</strong> You unlocked the final step.</p>
+        <div class="options">
             
-            <button onclick="document.getElementById('win-dialog').showModal()" style="padding: 10px 20px; background: #4ade80; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
-                Claim Your Reward
-            </button>
+            <input type="radio" id="wrong1" name="riddle">
+            <label for="wrong1">A) A shadow</label>
+
+            <input type="radio" id="correct" name="riddle">
+            <label for="correct">B) An echo</label>
+
+            <input type="radio" id="wrong2" name="riddle">
+            <label for="wrong2">C) A whistle</label>
+
+            <div id="wrong-msg" class="result">❌ Incorrect! Try reading the riddle again.</div>
+            <div id="correct-msg" class="result">🎉 Correct! You solved the riddle!</div>
+            
         </div>
     </div>
-
-    <dialog id="win-dialog">
-        <h2>🏆 You Win!</h2>
-        <p>You navigated native HTML validation and tags successfully.</p>
-        <form method="dialog">
-            <button style="padding: 5px 15px; background: #f87171; border: none; border-radius: 4px; color: white; cursor: pointer;">Close</button>
-        </form>
-    </dialog>
 
 </body>
 </html>
